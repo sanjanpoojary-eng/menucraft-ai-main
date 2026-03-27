@@ -1,0 +1,56 @@
+@startuml Order Tracking Use Case
+!theme plain
+skinparam actorStyle awesome
+
+title MenuCraft - Order Tracking Module
+
+left to right direction
+
+actor "Customer" as Customer
+actor "System" as System
+
+rectangle "Order Tracking System" {
+  usecase "View Order History" as UC1
+  usecase "View Order Details" as UC2
+  usecase "Track Order Status" as UC3
+  usecase "Receive Status Notification" as UC4
+  usecase "Cancel Order" as UC5
+  usecase "Reorder" as UC6
+  usecase "Rate Order" as UC7
+  usecase "Contact Restaurant" as UC8
+}
+
+' Relationships
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC5
+Customer --> UC6
+Customer --> UC7
+Customer --> UC8
+
+System --> UC4
+
+' Include relationships
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+
+' Extend relationships
+UC2 <.. UC5 : <<extend>>\n[pending status]
+UC2 <.. UC6 : <<extend>>
+UC2 <.. UC7 : <<extend>>\n[completed]
+
+note right of UC3
+  Real-time status updates:
+  Pending → Accepted →
+  Preparing → Ready →
+  Completed
+end note
+
+note right of UC4
+  Automatic notifications
+  on status changes
+end note
+
+@enduml

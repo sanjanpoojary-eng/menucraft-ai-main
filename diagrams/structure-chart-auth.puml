@@ -1,0 +1,77 @@
+@startuml Authentication Structure Chart
+!theme plain
+
+title MenuCraft - Authentication Module Structure Chart
+
+rectangle "Authentication System" {
+  
+  rectangle "Auth Controller" as Main {
+    rectangle "Register User" as Register
+    rectangle "Login User" as Login
+    rectangle "Logout User" as Logout
+    rectangle "Verify Session" as Verify
+  }
+  
+  rectangle "Register Process" as RegProcess {
+    rectangle "Validate Input" as ValidateReg
+    rectangle "Check Existing User" as CheckUser
+    rectangle "Hash Password" as Hash
+    rectangle "Create User Record" as CreateUser
+    rectangle "Send Verification Email" as SendEmail
+  }
+  
+  rectangle "Login Process" as LoginProcess {
+    rectangle "Validate Credentials" as ValidateCred
+    rectangle "Verify Password" as VerifyPass
+    rectangle "Generate JWT Token" as GenToken
+    rectangle "Create Session" as CreateSession
+  }
+  
+  rectangle "OAuth Process" as OAuth {
+    rectangle "Google OAuth" as GoogleAuth
+    rectangle "Get User Info" as GetInfo
+    rectangle "Create/Update User" as UpsertUser
+  }
+  
+  rectangle "Data Layer" as Data {
+    rectangle "User Repository" as UserRepo
+    rectangle "Session Repository" as SessionRepo
+    rectangle "Supabase Auth" as SupaAuth
+  }
+}
+
+Main --> Register
+Main --> Login
+Main --> Logout
+Main --> Verify
+
+Register --> RegProcess
+RegProcess --> ValidateReg
+RegProcess --> CheckUser
+RegProcess --> Hash
+RegProcess --> CreateUser
+RegProcess --> SendEmail
+
+Login --> LoginProcess
+LoginProcess --> ValidateCred
+LoginProcess --> VerifyPass
+LoginProcess --> GenToken
+LoginProcess --> CreateSession
+
+Login --> OAuth
+OAuth --> GoogleAuth
+OAuth --> GetInfo
+OAuth --> UpsertUser
+
+ValidateReg --> UserRepo
+CheckUser --> UserRepo
+CreateUser --> UserRepo
+ValidateCred --> UserRepo
+VerifyPass --> UserRepo
+CreateSession --> SessionRepo
+UpsertUser --> UserRepo
+
+UserRepo --> SupaAuth
+SessionRepo --> SupaAuth
+
+@enduml

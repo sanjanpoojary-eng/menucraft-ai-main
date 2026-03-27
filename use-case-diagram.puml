@@ -1,0 +1,75 @@
+@startuml MenuCraft Use Case Diagram
+!theme plain
+skinparam actorStyle awesome
+
+title MenuCraft - Use Case Diagram
+
+left to right direction
+
+' Actors
+actor "Customer" as Customer
+actor "Restaurant Owner" as Owner
+
+' System Boundary
+rectangle "MenuCraft System" {
+  
+  ' Customer Use Cases
+  usecase "Register/Login" as UC1
+  usecase "Browse Restaurants" as UC2
+  usecase "View Menu" as UC3
+  usecase "Scan QR Code" as UC4
+  usecase "Add to Cart" as UC5
+  usecase "Place Order" as UC6
+  usecase "Select Delivery Address" as UC7
+  usecase "Enter Table Number" as UC8
+  usecase "Track Order" as UC9
+  usecase "Manage Profile" as UC10
+  
+  ' Restaurant Owner Use Cases
+  usecase "Manage Restaurant" as UC11
+  usecase "Manage Menu" as UC12
+  usecase "Receive Orders" as UC13
+  usecase "Update Order Status" as UC14
+  usecase "Generate QR Code" as UC15
+  usecase "View Analytics" as UC16
+}
+
+' Customer Relationships
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC6
+Customer --> UC9
+Customer --> UC10
+
+' Restaurant Owner Relationships
+Owner --> UC1
+Owner --> UC11
+Owner --> UC12
+Owner --> UC13
+Owner --> UC14
+Owner --> UC15
+Owner --> UC16
+
+' Include/Extend Relationships
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC5 : <<include>>
+UC4 ..> UC8 : <<include>>
+UC6 <.. UC7 : <<extend>>\n[delivery]
+UC6 <.. UC8 : <<extend>>\n[dine-in]
+UC14 ..> UC13 : <<include>>
+
+' Notes
+note right of UC4
+  Sets dine-in mode
+  and table number
+end note
+
+note right of UC6
+  Creates orders for
+  each restaurant
+end note
+
+@enduml

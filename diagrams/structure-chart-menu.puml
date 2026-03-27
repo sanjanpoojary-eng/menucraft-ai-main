@@ -1,0 +1,66 @@
+@startuml Menu Management Structure Chart
+!theme plain
+
+title MenuCraft - Menu Management Module Structure Chart
+
+rectangle "Menu Management System" {
+  
+  rectangle "Menu Controller" as Main {
+    rectangle "Manage Categories" as Categories
+    rectangle "Manage Items" as Items
+    rectangle "Update Availability" as Availability
+  }
+  
+  rectangle "Category Management" as CatMgmt {
+    rectangle "Add Category" as AddCat
+    rectangle "Edit Category" as EditCat
+    rectangle "Delete Category" as DelCat
+    rectangle "Get Categories" as GetCat
+  }
+  
+  rectangle "Item Management" as ItemMgmt {
+    rectangle "Add Item" as AddItem
+    rectangle "Edit Item" as EditItem
+    rectangle "Delete Item" as DelItem
+    rectangle "Get Items" as GetItem
+    rectangle "Upload Image" as UploadImg
+  }
+  
+  rectangle "Data Layer" as Data {
+    rectangle "Category Repository" as CatRepo
+    rectangle "Item Repository" as ItemRepo
+    rectangle "Storage Service" as Storage
+  }
+}
+
+Main --> Categories
+Main --> Items
+Main --> Availability
+
+Categories --> CatMgmt
+CatMgmt --> AddCat
+CatMgmt --> EditCat
+CatMgmt --> DelCat
+CatMgmt --> GetCat
+
+Items --> ItemMgmt
+ItemMgmt --> AddItem
+ItemMgmt --> EditItem
+ItemMgmt --> DelItem
+ItemMgmt --> GetItem
+ItemMgmt --> UploadImg
+
+AddCat --> CatRepo
+EditCat --> CatRepo
+DelCat --> CatRepo
+GetCat --> CatRepo
+
+AddItem --> ItemRepo
+EditItem --> ItemRepo
+DelItem --> ItemRepo
+GetItem --> ItemRepo
+Availability --> ItemRepo
+
+UploadImg --> Storage
+
+@enduml

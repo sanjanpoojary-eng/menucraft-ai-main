@@ -1,0 +1,32 @@
+@startuml Super Admin Use Case
+!theme plain
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor LightGreen
+skinparam usecaseBorderColor DarkGreen
+
+title MenuCraft - Super Admin Use Case Diagram
+
+left to right direction
+
+actor "Super Admin" as Admin
+
+rectangle "MenuCraft System" {
+  usecase "Login" as UC1
+  usecase "Manage Users" as UC2
+  usecase "Manage Restaurants" as UC3
+  usecase "Monitor Orders" as UC4
+  usecase "Platform Settings" as UC5
+  usecase "View Analytics" as UC6
+  usecase "Manage Offers" as UC7
+}
+
+' Admin relationships
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+
+@enduml

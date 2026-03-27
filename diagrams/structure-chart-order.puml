@@ -1,0 +1,49 @@
+@startuml Order Processing Structure Chart
+!theme plain
+
+title MenuCraft - Order Processing Module Structure Chart
+
+rectangle "Order Processing System" {
+  
+  rectangle "Main Order Controller" as Main {
+    rectangle "Validate Order" as Validate
+    rectangle "Calculate Total" as Calculate
+    rectangle "Process Payment" as Payment
+    rectangle "Create Order" as Create
+    rectangle "Send Notification" as Notify
+  }
+  
+  rectangle "Order Management" as Management {
+    rectangle "Get Orders" as Get
+    rectangle "Update Status" as Update
+    rectangle "Cancel Order" as Cancel
+  }
+  
+  rectangle "Data Layer" as Data {
+    rectangle "Order Repository" as OrderRepo
+    rectangle "Payment Repository" as PaymentRepo
+    rectangle "Notification Service" as NotifyService
+  }
+}
+
+Main --> Validate
+Main --> Calculate
+Main --> Payment
+Main --> Create
+Main --> Notify
+
+Management --> Get
+Management --> Update
+Management --> Cancel
+
+Validate --> OrderRepo
+Calculate --> OrderRepo
+Payment --> PaymentRepo
+Create --> OrderRepo
+Notify --> NotifyService
+
+Get --> OrderRepo
+Update --> OrderRepo
+Cancel --> OrderRepo
+
+@enduml

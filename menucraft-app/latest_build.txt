@@ -1,0 +1,18 @@
+
+Builds for @srujank21/menucraft-app:
+
+ID                       3220a87a-a4de-4cf3-be5c-92216a9c848e
+Platform                 Android
+Status                   errored
+Profile                  preview
+Distribution             store
+SDK Version              54.0.0
+Version                  1.0.0
+Version code             1
+Commit                   81a9dacd76f27e6b2bc51304fa1b9d7bc7d7d972
+Logs                     https://expo.dev/accounts/srujank21/projects/menucraft-app/builds/3220a87a-a4de-4cf3-be5c-92216a9c848e
+Application Archive URL  null
+Build Artifacts URL      null
+Started at               23/2/2026, 7:39:56 pm
+Finished at              23/2/2026, 7:40:56 pm
+Started by               srujank21

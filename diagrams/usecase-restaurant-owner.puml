@@ -1,0 +1,32 @@
+@startuml Restaurant Owner Use Case
+!theme plain
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor LightGreen
+skinparam usecaseBorderColor DarkGreen
+
+title MenuCraft - Restaurant Owner Use Case Diagram
+
+left to right direction
+
+actor "Restaurant Owner" as Owner
+
+rectangle "MenuCraft System" {
+  usecase "Login" as UC1
+  usecase "Manage Restaurant" as UC2
+  usecase "Manage Menu" as UC3
+  usecase "Receive Orders" as UC4
+  usecase "Update Order Status" as UC5
+  usecase "Generate QR Codes" as UC6
+  usecase "View Analytics" as UC7
+}
+
+' Owner relationships
+Owner --> UC1
+Owner --> UC2
+Owner --> UC3
+Owner --> UC4
+Owner --> UC5
+Owner --> UC6
+Owner --> UC7
+
+@enduml

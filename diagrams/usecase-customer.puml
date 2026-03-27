@@ -1,0 +1,41 @@
+@startuml Customer Use Case
+!theme plain
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor LightGreen
+skinparam usecaseBorderColor DarkGreen
+
+title MenuCraft - Customer Use Case Diagram
+
+left to right direction
+
+actor "Customer" as Customer
+
+rectangle "MenuCraft System" {
+  usecase "Login" as UC1
+  usecase "Browse Restaurants" as UC2
+  usecase "View Menu" as UC3
+  usecase "Scan QR Code" as UC4
+  usecase "Place Order" as UC5
+  usecase "Track Order Status" as UC6
+  usecase "View Order History" as UC7
+  usecase "Manage Profile" as UC8
+  
+  usecase "Select Delivery Address" as UC9
+  usecase "Enter Table Number" as UC10
+}
+
+' Customer relationships
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC6
+Customer --> UC7
+Customer --> UC8
+
+' Extend relationships
+UC5 <.. UC9 : <<extend>>\n[delivery mode]
+UC5 <.. UC10 : <<extend>>\n[dine-in mode]
+
+@enduml

@@ -1,0 +1,53 @@
+@startuml Complete System Use Case
+!theme plain
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor LightGreen
+skinparam usecaseBorderColor DarkGreen
+
+title MenuCraft - Complete System Use Case Diagram
+
+left to right direction
+
+' Actors
+actor "Customer" as Customer
+actor "Restaurant Owner" as Owner
+actor "Super Admin" as Admin
+
+rectangle "MenuCraft System" {
+  
+  ' Customer Use Cases
+  usecase "Browse Restaurants" as C1
+  usecase "Scan QR Code" as C2
+  usecase "Place Order" as C3
+  usecase "Track Order" as C4
+  
+  ' Restaurant Owner Use Cases
+  usecase "Manage Menu" as R1
+  usecase "Process Orders" as R2
+  usecase "Generate QR Codes" as R3
+  usecase "View Analytics" as R4
+  
+  ' Super Admin Use Cases
+  usecase "Manage Users" as A1
+  usecase "Manage Restaurants" as A2
+  usecase "Platform Settings" as A3
+}
+
+' Customer relationships
+Customer --> C1
+Customer --> C2
+Customer --> C3
+Customer --> C4
+
+' Restaurant Owner relationships
+Owner --> R1
+Owner --> R2
+Owner --> R3
+Owner --> R4
+
+' Super Admin relationships
+Admin --> A1
+Admin --> A2
+Admin --> A3
+
+@enduml

@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Restaurant pages
+Allow: /*/
+Allow: /*/menu
+Allow: /*/order
+Allow: /restaurants
+
+# Main pages
+Allow: /terms
+Allow: /privacy
+Allow: /refund
+Allow: /shipping
+
+# Disallow dashboard and admin areas
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+
+# Sitemap
+Sitemap: https://menucraft.lovable.app/sitemap.xml

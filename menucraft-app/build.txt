@@ -1,0 +1,30 @@
+node.exe : ??? 
+eas-cli@18.0.3 is now 
+available.
+At C:\Users\sruja\AppData\Ro
+aming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedi
+r/node_modules/npm/bin/npx-c
+li.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (??? e  
+  as-cli@18.0.3 is now av   
+ ailable.:String) [], Re    
+moteException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+To upgrade, run:
+npm install -g eas-cli
+Proceeding with outdated 
+version.
+
+You are on eas-cli@16.28.0 which does not satisfy the CLI version constraint defined in eas.json (>= 16.32.0).
+
+This error probably means that you need update your eas-cli to a newer version.
+Run npm install -g eas-cli to update the eas-cli to the latest version.
+    Error: build command 
+failed.

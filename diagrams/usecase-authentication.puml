@@ -1,0 +1,48 @@
+@startuml Customer Authentication Use Case
+!theme plain
+skinparam actorStyle awesome
+
+title MenuCraft - Customer Authentication Module
+
+left to right direction
+
+actor "Customer" as Customer
+actor "Google OAuth" as Google
+
+rectangle "Authentication System" {
+  usecase "Register Account" as UC1
+  usecase "Login with Email" as UC2
+  usecase "Login with Google" as UC3
+  usecase "Logout" as UC4
+  usecase "Reset Password" as UC5
+  usecase "Verify Email" as UC6
+  usecase "Update Profile" as UC7
+  usecase "Change Password" as UC8
+}
+
+' Relationships
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC7
+Customer --> UC8
+
+Google --> UC3
+
+' Include relationships
+UC1 ..> UC6 : <<include>>
+UC5 ..> UC6 : <<include>>
+
+note right of UC1
+  Sends verification
+  email after registration
+end note
+
+note right of UC3
+  OAuth 2.0 flow
+  with Google
+end note
+
+@enduml

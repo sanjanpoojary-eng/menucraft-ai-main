@@ -1,0 +1,92 @@
+@startuml MenuCraft System Structure Chart
+!theme plain
+
+title MenuCraft - System Structure Chart
+
+package "MenuCraft System" {
+  
+  [Main Controller] as Main
+  
+  package "Presentation Layer" {
+    [Mobile App\n(React Native)] as Mobile
+    [Admin Dashboard\n(React + Vite)] as Admin
+    [Customer Web\n(React)] as Web
+  }
+  
+  package "Business Logic Layer" {
+    [Authentication\nModule] as Auth
+    [Restaurant\nModule] as Restaurant
+    [Order\nModule] as Order
+    [Menu\nModule] as Menu
+    [Payment\nModule] as Payment
+    [QR Code\nModule] as QR
+    [Analytics\nModule] as Analytics
+  }
+  
+  package "Data Access Layer" {
+    [Supabase Client] as Supabase
+    [Storage Service] as Storage
+    [Real-time Service] as Realtime
+  }
+  
+  package "Database Layer" {
+    database "PostgreSQL\n(Supabase)" as DB {
+      [Users Table]
+      [Restaurants Table]
+      [Menu Items Table]
+      [Orders Table]
+      [Payments Table]
+    }
+  }
+  
+  package "External Services" {
+    [Google OAuth] as Google
+    [Razorpay\nPayment Gateway] as Razorpay
+    [Push Notifications] as Push
+  }
+}
+
+' Presentation to Business Logic
+Mobile --> Auth
+Mobile --> Restaurant
+Mobile --> Order
+Mobile --> Menu
+Mobile --> Payment
+Mobile --> QR
+
+Admin --> Auth
+Admin --> Restaurant
+Admin --> Menu
+Admin --> Order
+Admin --> Analytics
+
+Web --> Auth
+Web --> Restaurant
+Web --> Menu
+Web --> Order
+
+' Business Logic to Data Access
+Auth --> Supabase
+Restaurant --> Supabase
+Order --> Supabase
+Menu --> Supabase
+Payment --> Supabase
+QR --> Supabase
+Analytics --> Supabase
+
+Restaurant --> Storage
+Menu --> Storage
+
+Order --> Realtime
+
+' Data Access to Database
+Supabase --> DB
+Storage --> DB
+Realtime --> DB
+
+' External Services
+Auth --> Google
+Payment --> Razorpay
+Order --> Push
+
+@enduml
